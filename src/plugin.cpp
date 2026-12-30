@@ -38,7 +38,7 @@ struct Hooks {
                 RE::CommandEffect* commandedeffect;
                 auto mid = test->middleHigh->commandedActors;
                 auto summoner = test->GetUserData();
-                RE::Actor* summonedactor;
+                RE::Actor* summonedactor = nullptr;
                 std::string_view a_editorID;
 
                 if (a_AE->effect->baseEffect->HasArchetype(RE::EffectArchetypes::ArchetypeID::kSummonCreature)) {
@@ -229,7 +229,7 @@ struct Hooks {
                         }
                 }
 
-                if (n == 0 && reanimated == 0) {
+                if (n == 0 && reanimated == 0 && summonedactor) {
                     std::vector<RE::SpellItem*> reanimateSpells;
 
                     //RE::BGSEntryPoint::HandleEntryPoint(RE::PerkEntryPoint::kApplyReanimateSpell, summoner,
@@ -246,7 +246,7 @@ struct Hooks {
                         }
                     }
                     std::vector<RE::SpellItem*> selfreanimateSpells;
-                    RE::HandleEntryPoint(RE::PerkEntryPoint::kApplyReanimateSpell, summoner, &reanimateSpells,
+                    RE::HandleEntryPoint(RE::PerkEntryPoint::kApplyReanimateSpell, summoner, &selfreanimateSpells,
                                          "SummonSpell", 4, {akCastedMagic, summonedactor});
                     for (auto* reanimateSpell : selfreanimateSpells) {
                         if (reanimateSpell->IsPermanent()) {
